@@ -1,0 +1,22 @@
+
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+
+# Flask instance data
+instance/
+
+# Testing cache
+.pytest_cache/
+
+# VS Code settings
+.vscode/
+
+# Local SQLite database and test data
+campus_complaints.db

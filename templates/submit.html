@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint | CampusCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusCare</h2>
+        <div>
+            <a href="/">Home</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Submit Your Complaint</h1>
+        <p>Tell us about the issue you're facing on campus.</p>
+    </section>
+
+    <section class="form-container">
+
+        {% if success %}
+            <h2>Complaint submitted successfully!</h2>
+            <p>Your complaint has been recorded with Pending status.</p>
+            <a href="/" class="btn">Back to Home</a>
+        {% else %}
+
+            <form method="POST">
+
+                <label>Student Name</label>
+                <input type="text" name="student_name" required>
+
+                <label>Student ID</label>
+                <input type="text" name="student_id" required>
+
+                <label>Complaint Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option>Hostel</option>
+                    <option>Classroom</option>
+                    <option>Internet / Wi-Fi</option>
+                    <option>Electricity</option>
+                    <option>Water Supply</option>
+                    <option>Library</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Complaint Description</label>
+                <textarea name="description" rows="5" required></textarea>
+
+                <button type="submit" class="btn">Submit Complaint</button>
+
+            </form>
+
+        {% endif %}
+
+    </section>
+
+</body>
+</html>

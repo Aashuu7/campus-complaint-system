@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint | CampusCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CampusCare</h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Track Your Complaints</h1>
+        <p>Enter your Student ID to check complaint progress.</p>
+    </section>
+
+    <section class="form-container">
+
+        <form method="POST">
+
+            <label>Student ID</label>
+
+            <input
+                type="text"
+                name="student_id"
+                placeholder="Enter your Student ID"
+                required
+            >
+
+            <button type="submit" class="btn">
+                Track Complaints
+            </button>
+
+        </form>
+
+        {% if searched %}
+
+            <h2 style="margin-top: 30px;">Your Complaints</h2>
+
+            {% if complaints %}
+
+                {% for complaint in complaints %}
+
+                    <div class="complaint-card">
+
+                        <h3>Complaint #{{ complaint.id }}</h3>
+
+                        <p><strong>Category:</strong> {{ complaint.category }}</p>
+
+                        <p><strong>Description:</strong> {{ complaint.description }}</p>
+
+                        <p><strong>Status:</strong> {{ complaint.status }}</p>
+
+                        <p>
+                            <strong>Admin Remarks:</strong>
+                            {{ complaint.remarks or 'No remarks yet' }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No complaints found for this Student ID.</p>
+
+            {% endif %}
+
+        {% endif %}
+
+    </section>
+
+</body>
+</html>

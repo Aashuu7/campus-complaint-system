@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCare | Complaint Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusCare</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/submit">Submit Complaint</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Campus Complaint Management System</h1>
+        <p>Your voice matters. Help us make our campus better.</p>
+
+        <a href="/submit" class="btn">Submit a Complaint</a>
+    </section>
+
+    <section class="features">
+        <div class="card">
+            <h3>📝 Submit Complaints</h3>
+            <p>Report issues related to hostel, classrooms, internet and more.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔍 Track Complaints</h3>
+            <p>Monitor the progress of your submitted complaints.</p>
+        </div>
+
+        <div class="card">
+            <h3>⚙️ Admin Dashboard</h3>
+            <p>Administrators can review and resolve student complaints.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>CampusCare | Campus Complaint Management System</p>
+    </footer>
+
+</body>
+</html>
