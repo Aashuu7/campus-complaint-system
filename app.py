@@ -4,7 +4,9 @@ import sqlite3
 
 app = Flask(__name__)
 
-DATABASE = "campus_complaints.db"
+import os
+
+DATABASE = os.environ.get("DATABASE_PATH", "campus_complaints.db")
 
 
 def get_db_connection():
@@ -71,29 +73,6 @@ def submit():
     return render_template("submit.html", success=success)
 
 
-@app.route("/track", methods=["GET", "POST"])
-def track():
-    complaints = []
-    searched = False
-
-    if request.method == "POST":
-        student_id = request.form["student_id"].strip()
-
-        conn = get_db_connection()
-        complaints = conn.execute(
-            "SELECT * FROM complaints WHERE student_id = ? ORDER BY id DESC",
-            (student_id,)
-        ).fetchall()
-        conn.close()
-
-        searched = True
-
-    return render_template(
-        "track.html",
-        complaints=complaints,
-        searched=searched
-    )
-
 @app.route("/admin")
 def admin():
     conn = get_db_connection()
@@ -127,6 +106,29 @@ def update_complaint(complaint_id):
 
     return redirect(url_for("admin"))
 
+
+@app.route("/track", methods=["GET", "POST"])
+def track():
+    complaints = []
+    searched = False
+
+    if request.method == "POST":
+        student_id = request.form["student_id"].strip()
+
+        conn = get_db_connection()
+        complaints = conn.execute(
+            "SELECT * FROM complaints WHERE student_id = ? ORDER BY id DESC",
+            (student_id,)
+        ).fetchall()
+        conn.close()
+
+        searched = True
+
+    return render_template(
+        "track.html",
+        complaints=complaints,
+        searched=searched
+    )
 
 if __name__ == "__main__":
     init_db()
